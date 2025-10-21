@@ -1,0 +1,240 @@
+\documentclass[final,dvipdfmx]{beamer}
+\usepackage[orientation=portrait,size=a1paper,scale=2.1]{beamerposter}
+
+%===============================================================================
+% プリアンブル (Preamble)
+%===============================================================================
+
+% --- 基本パッケージ (Basic Packages) ---
+\usepackage[utf8]{inputenc}      % 文字コードをUTF-8に
+\usepackage[japanese]{babel}     % 日本語設定
+\usepackage{amsmath,amssymb}     % 数式用
+\usepackage[dvipdfmx]{graphicx}            % 画像読み込み
+\usepackage{url}                 % URL表示
+\usepackage{comment}             % コメントアウト環境
+
+% --- レイアウト・デザイン関連 (Layout & Design) ---
+\usepackage[font=footnotesize]{caption} % キャプションのフォントサイズ
+\usepackage{subcaption}          % サブキャプション
+\usepackage{enumitem}            % リスト環境のカスタマイズ
+\usepackage{color}               % 色の利用
+
+% --- フォント設定 (Font Settings) ---
+\renewcommand\kanjifamilydefault{\gtdefault} % 日本語フォント
+\renewcommand\familydefault{\sfdefault}     % 英語フォント
+
+% --- Beamerテーマ・配色設定 (Beamer Theme & Color Settings) ---
+\usetheme{default}
+\usecolortheme{default}
+
+% --- マージン設定 (Margins) ---
+\setbeamersize{text margin left=2cm, text margin right=2cm}
+
+% --- 色の定義 (Color Definitions) ---
+% \definecolor{headercolor}{RGB}{68,114,196} % ヘッダー背景色
+\definecolor{blockcolor}{RGB}{50,120,50}    % ブロックタイトル背景色
+\definecolor{lightgray}{RGB}{240,240,240}   % ブロックボディ背景色
+\definecolor{emphcolor}{RGB}{0,80,160}      % 強調色
+
+% --- Beamerテンプレートのカスタマイズ (Beamer Template Customization) ---
+% ブロックのスタイル (Block Style)
+\setbeamercolor{block title}{fg=white,bg=blockcolor}
+\setbeamercolor{block body}{fg=black,bg=lightgray}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+
+% ナビゲーションシンボルを非表示 (Hide Navigation Symbols)
+\setbeamertemplate{navigation symbols}{}
+
+% フレームタイトルを非表示 (Hide Frametitle)
+\setbeamercolor{frametitle}{fg=white,bg=headercolor}
+\setbeamertemplate{frametitle}{}
+
+% 箇条書きのスタイル (List Style)
+\setbeamertemplate{itemize item}{\textbullet}
+\setbeamertemplate{itemize subitem}{--}
+\setbeamertemplate{itemize subsubitem}{\textasteriskcentered}
+
+% 箇条書きのマージン (List Margins)
+\setlist[itemize,1]{
+  itemsep=0.5em,
+  topsep=0.4em,
+  label=\usebeamerfont*{itemize item}\usebeamercolor[fg]{itemize item}\usebeamertemplate{itemize item}%
+}
+\setlist[itemize,2]{
+  itemsep=0.35em,
+  topsep=0.3em,
+  label=\usebeamerfont*{itemize subitem}\usebeamercolor[fg]{itemize subitem}\usebeamertemplate{itemize subitem}%
+}
+\setlist[itemize,3]{
+  itemsep=0.2em,
+  topsep=0.2em,
+  label=\usebeamerfont*{itemize subsubitem}\usebeamercolor[fg]{itemize subsubitem}\usebeamertemplate{itemize subsubitem}%
+}
+
+
+%===============================================================================
+% ▼▼▼ ここから下を編集してポスターを作成します (Edit below to create your poster) ▼▼▼
+%===============================================================================
+
+\begin{document}
+
+\begin{frame}[t] % [t]オプションでコンテンツを上揃え
+
+  % --- ヘッダー (Header) ---
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.2\textwidth}
+      \centering
+      % ロゴ画像 (Logo Image) - 例: figs/your-logo.png
+      \includegraphics[width=0.6\linewidth,keepaspectratio]{example-image-a}
+    \end{column}
+    \begin{column}{0.6\textwidth}
+      \begin{center}
+        % 所属・氏名 (Affiliation and Name)
+        {\large 所属（例：〇〇大学 〇〇学部）} \\
+        {\Huge 氏名（Your Name）}\\[0.5em]
+      \end{center}
+    \end{column}
+    \begin{column}{0.2\textwidth}
+      % 右側のロゴなど (Right-side logo, etc.)
+      % 例: \includegraphics[width=0.6\linewidth]{figs/another-logo.png}
+    \end{column}
+  \end{columns}
+
+  % --- ポスタータイトル (Poster Title) ---
+  \begin{center}
+    {\Huge \textcolor{red}{ポスターのタイトルをここに入力}}
+  \end{center}
+  \vspace{0.4em}
+
+  % --- 概要・はじめに (Introduction / Abstract) ---
+  \begin{block}{\Large 概要・はじめに}
+    \begin{columns}
+      \begin{column}{0.75\textwidth}
+        ここにポスターの概要や、研究の背景などを記述します。\\
+        \textcolor{emphcolor}{キーワード：} 〇〇、〇〇、〇〇
+      \end{column}
+      \begin{column}{0.2\textwidth}
+        \begin{figure}
+          \centering
+          % 関連画像 (Related Image)
+          \includegraphics[width=\textwidth,keepaspectratio]{example-image-b}
+          \caption{キャプション}
+        \end{figure}
+      \end{column}
+    \end{columns}
+    \vspace{0.3em}
+  \end{block}
+
+  \begin{columns}[T,totalwidth=\textwidth] % [T]でカラムの上端を揃える
+    % --- 左カラム (Left Column) ---
+    \begin{column}{0.485\textwidth}
+      \begin{block}{\Large 研究テーマ1}
+        \vspace{0.3em}
+        \textcolor{emphcolor}{ここにテーマ1の見出しを書きます}
+        \begin{itemize}
+          \item 箇条書きで内容を説明します。
+          \item テキストを記述します。テキストを記述します。
+        \end{itemize}
+        \textcolor{emphcolor}{別の見出し}
+        \begin{itemize}
+          \item 箇条書きで内容を説明します。
+        \end{itemize}
+        \begin{columns}
+          \begin{column}{0.5\textwidth}
+            \centering
+            \begin{figure}
+              \includegraphics[width=\textwidth,keepaspectratio]{example-image-c}
+              \caption{画像1}
+            \end{figure}
+          \end{column}
+          \begin{column}{0.5\textwidth}
+            \centering
+            \begin{figure}
+              \includegraphics[width=\textwidth,keepaspectratio]{example-image-a}
+              \caption{画像2}
+            \end{figure}
+          \end{column}
+        \end{columns}
+        \vspace{0.3em}
+      \end{block}
+    \end{column}
+
+    % --- 右カラム (Right Column) ---
+    \begin{column}{0.485\textwidth}
+      \begin{block}{\Large 研究テーマ2}
+        \vspace{0.3em}
+        \textcolor{emphcolor}{ここにテーマ2の見出しを書きます}\\
+        \begin{itemize}
+          \item 箇条書きで内容を説明します。
+          \item テキストを記述します。テキストを記述します。テキストを記述します。
+          \item テキストを記述します。テキストを記述します。
+        \end{itemize}
+        \begin{columns}
+          \begin{column}{0.5\textwidth}
+            \centering
+            \begin{figure}
+              \includegraphics[width=\textwidth,keepaspectratio]{example-image-b}
+              \caption{画像3}
+            \end{figure}
+          \end{column}
+          \begin{column}{0.5\textwidth}
+            \centering
+            \begin{figure}
+              \includegraphics[width=\textwidth,keepaspectratio]{example-image-c}
+              \caption{画像4}
+            \end{figure}
+          \end{column}
+        \end{columns}
+        \vspace{0.3em}
+      \end{block}
+    \end{column}
+  \end{columns}
+
+  % --- 実験・結果 (Experiments / Results) ---
+  \begin{block}{\Large 実験・結果}
+    \vspace{0.3em}
+    \textcolor{emphcolor}{実験方法や結果をここに記述します}
+    \begin{columns}
+      \begin{column}{0.48\textwidth}
+        \begin{itemize}
+          \item \textcolor{emphcolor}{項目1}
+            \begin{itemize}
+              \item 説明テキスト
+              \item 説明テキスト
+            \end{itemize}
+        \end{itemize}
+      \end{column}
+      \begin{column}{0.48\textwidth}
+        \begin{itemize}
+          \item \textcolor{emphcolor}{項目2}
+            \begin{itemize}
+              \item 説明テキスト
+              \item 説明テキスト
+            \end{itemize}
+        \end{itemize}
+      \end{column}
+    \end{columns}
+    \begin{itemize}
+      \item \textcolor{emphcolor}{項目3}
+        \begin{itemize}
+          \item 説明テキスト
+          \item 説明テキスト
+        \end{itemize}
+    \end{itemize}
+    \vspace{0.3em}
+  \end{block}
+
+  % --- まとめ・今後の課題 (Conclusion / Future Work) ---
+  \begin{block}{\Large まとめ・今後の課題}
+    \vspace{0.3em}
+    \begin{itemize}
+      \item \textcolor{emphcolor}{まとめや今後の課題をここに記述します.}\\
+      \item \textcolor{emphcolor}{箇条書きで分かりやすくまとめるのがおすすめです.}\\
+      \item \textcolor{emphcolor}{テキストを記述します。テキストを記述します.}\\
+    \end{itemize}
+    \vspace{0.3em}
+  \end{block}
+
+\end{frame}
+
+\end{document}
